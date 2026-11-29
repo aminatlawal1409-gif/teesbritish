@@ -83,6 +83,46 @@ Output is written to `dist/`.
 npm run preview
 ```
 
+---
+
+## ☁️ Deploying to Vercel
+
+### Option A — Vercel CLI (recommended)
+
+```bash
+# Install the CLI once globally
+npm i -g vercel
+
+# From the project root
+vercel
+```
+
+Follow the prompts. Vercel will auto-detect Vite and use the settings in `vercel.json`.
+
+### Option B — Vercel Dashboard (Git integration)
+
+1. Push this repository to GitHub / GitLab / Bitbucket.
+2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
+3. Vercel detects Vite automatically. Leave all settings at their defaults — `vercel.json` overrides them.
+4. Click **Deploy**.
+
+### What `vercel.json` does
+
+| Setting | Purpose |
+|---|---|
+| `rewrites` | Sends every URL to `index.html` so React Router handles navigation client-side (SPA mode) |
+| `headers` on `/assets/*` | `Cache-Control: immutable` — Vite hashes asset filenames, so they can be cached for 1 year |
+| `headers` on static files | Same long-lived cache for images, fonts, favicon |
+| Security headers | `X-Frame-Options`, `X-Content-Type-Options`, `X-XSS-Protection`, `Referrer-Policy`, `Permissions-Policy` |
+
+### Environment variables
+
+None are required for the base site. If you later add a backend/API:
+
+1. Add variables in the Vercel project → **Settings → Environment Variables**.
+2. Prefix them with `VITE_` to expose them to the frontend, e.g. `VITE_API_URL`.
+3. Access them in code via `import.meta.env.VITE_API_URL`.
+
 ## 🎨 Customisation
 
 - **Colours & fonts:** `tailwind.config.js` (`colors`, `fontFamily`) and CSS variables in `src/styles/globals.css`.

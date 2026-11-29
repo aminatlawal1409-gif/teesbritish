@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Official website for TEES British Academy — a premium educational institution website.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
