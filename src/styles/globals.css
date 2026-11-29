@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   TEES British Academy — Global Styles & Design Tokens
+   ========================================================= */
+
+:root {
+  --color-navy: #071b55;
+  --color-navy-2: #102b72;
+  --color-royal: #1646a0;
+  --color-gold: #f5b82e;
+  --color-gold-light: #fbd66b;
+  --color-cloud: #f5f7fc;
+  --color-ink: #101a38;
+  --color-crimson: #c92535;
+
+  --shadow-soft: 0 4px 20px -2px rgba(7, 27, 85, 0.08);
+  --shadow-card: 0 10px 30px -12px rgba(16, 26, 56, 0.18);
+
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cloud text-ink font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-sans font-extrabold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(245, 184, 46, 0.3);
+    color: var(--color-navy);
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #e8ecf6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #9db1db;
+    border-radius: 999px;
+    border: 2px solid #e8ecf6;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1646a0;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 ease-smooth will-change-transform focus:outline-none disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-gold-gradient text-navy px-7 py-3.5 shadow-glow-gold;
+  }
+  .btn-primary:hover {
+    @apply -translate-y-0.5 shadow-[0_12px_30px_-8px_rgba(245,184,46,0.55)];
+  }
+  .btn-secondary {
+    @apply btn border border-white/25 bg-white/5 text-white backdrop-blur-md px-7 py-3.5;
+  }
+  .btn-secondary:hover {
+    @apply -translate-y-0.5 border-white/50 bg-white/15;
+  }
+  .btn-outline {
+    @apply btn border-2 border-navy/15 bg-white text-navy px-7 py-3.5 hover:border-navy/40 hover:bg-cloud;
+  }
+  .btn-ghost {
+    @apply btn text-navy px-5 py-2.5 hover:bg-navy/5;
+  }
+
+  /* Glass surfaces */
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/15;
+  }
+  .glass-light {
+    @apply bg-white/70 backdrop-blur-xl border border-white/60 shadow-soft;
+  }
+
+  .card {
+    @apply rounded-3xl bg-white shadow-card border border-navy/[0.06];
+  }
+
+  /* Section eyebrow / kicker label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em];
+  }
+  .eyebrow-gold {
+    @apply eyebrow bg-gold/15 text-[#8a6408];
+  }
+  .eyebrow-navy {
+    @apply eyebrow bg-navy/10 text-navy;
+  }
+  .eyebrow-on-navy {
+    @apply eyebrow bg-white/10 text-gold border border-white/15;
+  }
+
+  /* Decorative gradient text */
+  .text-gradient-gold {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+  .text-gradient-navy {
+    @apply bg-navy-gradient bg-clip-text text-transparent;
+  }
+
+  /* Container with consistent max width */
+  .section-shell {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Subtle geometric grid pattern overlay */
+  .bg-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .bg-grid-dark {
+    background-image: linear-gradient(rgba(7, 27, 85, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(7, 27, 85, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(to right, black 70%, transparent 100%);
+    mask-image: linear-gradient(to right, black 70%, transparent 100%);
+  }
+
+  .pause-on-hover:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .seal-text {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+  }
+}
